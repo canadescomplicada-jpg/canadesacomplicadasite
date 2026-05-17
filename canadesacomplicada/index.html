@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cana Descomplicada - Aplicativo para Gestão de Colheita</title>
+    
+    <!-- Google Analytics -->
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-45CK09FHWC"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-45CK09FHWC');
+    </script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #FFC107;
+            --background-color: #F5F5F5;
+            --text-color: #333333;
+            --back-color: #757575;
+            --white: #FFFFFF;
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            
+            /* Dark mode variables */
+            --dm-bg: #1a1a1a;
+            --dm-text: #ffffff;
+            --dm-back: #b0b0b0;
+            --dm-card-bg: #2d2d2d;
+            --dm-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --dm-border: #404040;
+        }
+
+        /* Dark Mode Styles */
+        .dark-mode {
+            --background-color: var(--dm-bg);
+            --text-color: var(--dm-text);
+            --back-color: var(--dm-back);
+            --white: var(--dm-card-bg);
+            --card-shadow: var(--dm-card-shadow);
+        }
+
+        .dark-mode body {
+            background-color: var(--dm-bg);
+            color: var(--dm-text);
+        }
+
+        .dark-mode .features,
+        .dark-mode .video-section,
+        .dark-mode .how-it-works {
+            background-color: var(--dm-card-bg);
+        }
+
+        .dark-mode .feature-card,
+        .dark-mode .step {
+            background-color: var(--dm-card-bg);
+            border: 1px solid var(--dm-border);
+            color: var(--dm-text);
+        }
+
+        .dark-mode .feature-card h3,
+        .dark-mode .step h3,
+        .dark-mode .section-title h2 {
+            color: var(--dm-text);
+        }
+
+        .dark-mode .feature-card p,
+        .dark-mode .step p,
+        .dark-mode .section-title p {
+            color: var(--dm-back);
+        }
+
+        .dark-mode .screenshots {
+            background-color: var(--dm-bg);
+        }
+
+        .dark-mode .screenshot {
+            background: linear-gradient(135deg, #2d5a2f, #1e3e20);
+        }
+
+        .dark-mode .screenshot-placeholder {
+            background: rgba(45, 45, 45, 0.95);
+            color: var(--dm-text);
+            border-bottom: 1px solid var(--dm-border);
+        }
+
+        .dark-mode footer {
+            background-color: #0d0d0d;
+        }
+
+        .dark-mode .footer-links a {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .dark-mode .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .dark-mode .footer-bottom {
+            border-top: 1px solid var(--dm-border);
+        }
+
+        /* Chatbot Styles - ATUALIZADO */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .chatbot-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0;
+        }
+
+        .chatbot-avatar-icon {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: transform var(--transition);
+        }
+
+        .chatbot-button:hover,
+        .chatbot-button:focus {
+            transform: scale(1.1);
+            background: #45A049;
+            outline: none;
+        }
+
+        .chatbot-button:hover .chatbot-avatar-icon {
+            transform: scale(1.1);
+        }
+
+        .chatbot-button:active {
+            transform: scale(0.95);
+        }
+
+        .chatbot-window {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            width: 350px;
+            height: 500px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+
+        .dark-mode .chatbot-window {
+            background: var(--dm-card-bg);
+            border: 1px solid var(--dm-border);
+        }
+
+        .chatbot-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chatbot-header-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .chatbot-avatar-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .chatbot-header-info {
+            flex: 1;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .chatbot-status {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .chatbot-status::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #4CAF50;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            transition: var(--transition);
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-close:hover,
+        .chatbot-close:focus {
+            background: rgba(255, 255, 255, 0.2);
+            outline: none;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        /* Mensagens com avatar */
+        .message {
+            display: flex;
+            gap: 10px;
+            max-width: 85%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .bot-message {
+            align-self: flex-start;
+        }
+
+        .user-message {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .bot-message .message-avatar {
+            border: 2px solid var(--primary-color);
+        }
+
+        .user-message .message-avatar {
+            border: 2px solid var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--secondary-color);
+        }
+
+        .message-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .message-avatar i {
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .message-content {
+            background: #f0f0f0;
+            color: var(--text-color);
+            padding: 10px 15px;
+            border-radius: 15px;
+            line-height: 1.4;
+            position: relative;
+        }
+
+        .bot-message .message-content {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(76, 175, 80, 0.2));
+            border-bottom-left-radius: 5px;
+        }
+
+        .user-message .message-content {
+            background: var(--primary-color);
+            color: white;
+            border-bottom-right-radius: 5px;
+        }
+
+        .dark-mode .message-content {
+            background: #404040;
+        }
+
+        .dark-mode .bot-message .message-content {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.2), rgba(76, 175, 80, 0.3));
+            color: var(--dm-text);
+        }
+
+        .dark-mode .user-message .message-content {
+            background: var(--primary-color);
+        }
+
+        .message-time {
+            display: block;
+            font-size: 0.7rem;
+            opacity: 0.6;
+            margin-top: 4px;
+        }
+
+        .user-message .message-time {
+            text-align: right;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chatbot-input {
+            padding: 15px;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 10px;
+            background: var(--white);
+        }
+
+        .dark-mode .chatbot-input {
+            background: var(--dm-card-bg);
+            border-top: 1px solid var(--dm-border);
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .dark-mode .chatbot-input input {
+            background: var(--dm-bg);
+            border: 1px solid var(--dm-border);
+            color: var(--dm-text);
+        }
+
+        .chatbot-input input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.1);
+        }
+
+        .chatbot-send {
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chatbot-send:hover,
+        .chatbot-send:focus {
+            background: #45A049;
+            transform: scale(1.05);
+            outline: none;
+        }
+
+        .chatbot-send:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .quick-options {
+            padding: 0 15px 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .quick-option {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 8px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dark-mode .quick-option {
+            background: rgba(76, 175, 80, 0.2);
+            color: #81C784;
+        }
+
+        .quick-option:hover,
+        .quick-option:focus {
+            background: var(--primary-color);
+            color: white;
+            outline: none;
+        }
+
+        .chatbot-typing {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--back-color);
+            font-style: italic;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--back-color);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes typing {
+            0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* High Contrast Mode Support */
+        @media (prefers-contrast: high) {
+            .btn, .feature-card, .step {
+                border: 2px solid currentColor;
+            }
+            
+            .chatbot-button {
+                border: 2px solid white;
+            }
+        }
+
+        /* Reduced Motion Support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus Styles for Accessibility */
+        .btn:focus,
+        .nav-links a:focus,
+        .theme-toggle:focus,
+        .back-to-top:focus,
+        .mobile-menu:focus {
+            outline: 3px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+
+        /* Skip to main content link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 10000;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--background-color);
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            z-index: 1000;
+            background: var(--primary-color);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.1);
+            background: #45A049;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), #45A049);
+            color: var(--white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: clamp(1.2rem, 4vw, 1.5rem);
+            font-weight: 700;
+        }
+
+        .logo-image {
+            width: clamp(35px, 8vw, 45px);
+            height: auto;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--white);
+        }
+
+        /* Mobile Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: #45A049;
+            padding: 1rem;
+            transform: translateY(-100%);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .mobile-nav.active {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .mobile-nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.8rem 1rem;
+            border-radius: 6px;
+            transition: var(--transition);
+            font-size: 1.1rem;
+        }
+
+        .mobile-nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: clamp(120px, 15vw, 160px) 0 clamp(60px, 10vw, 80px);
+            background: linear-gradient(135deg, var(--primary-color), #45A049);
+            color: var(--white);
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 8vw, 3rem);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(10px, 3vw, 12px) clamp(20px, 4vw, 28px);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            text-align: center;
+            min-height: 50px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            background-color: #FFB300;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Video Section */
+        .video-section {
+            padding: clamp(60px, 10vw, 80px) 0;
+            background: var(--white);
+            transition: var(--transition);
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Features Section */
+        .features {
+            padding: clamp(60px, 10vw, 80px) 0;
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: clamp(2rem, 6vw, 3rem);
+        }
+
+        .section-title h2 {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            color: var(--text-color);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            transition: var(--transition);
+        }
+
+        .section-title p {
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            color: var(--back-color);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        .feature-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: clamp(1.5rem, 4vw, 2rem);
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            width: clamp(60px, 10vw, 70px);
+            height: clamp(60px, 10vw, 70px);
+            background: rgba(76, 175, 80, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto clamp(1rem, 3vw, 1.5rem);
+        }
+
+        .feature-icon i {
+            font-size: clamp(1.5rem, 4vw, 1.8rem);
+            color: var(--primary-color);
+        }
+
+        .feature-card h3 {
+            font-size: clamp(1.2rem, 3vw, 1.4rem);
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            line-height: 1.3;
+            transition: var(--transition);
+        }
+
+        .feature-card p {
+            color: var(--back-color);
+            line-height: 1.6;
+            flex-grow: 1;
+            transition: var(--transition);
+        }
+
+        /* Screenshots Section */
+        .screenshots {
+            padding: clamp(60px, 10vw, 80px) 0;
+            background-color: var(--background-color);
+            transition: var(--transition);
+        }
+
+        .screenshots-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+            gap: clamp(1rem, 3vw, 2rem);
+            padding: 1rem 0;
+        }
+
+        .screenshot {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            aspect-ratio: 9/16;
+            background: linear-gradient(135deg, var(--primary-color), #45A049);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .screenshot:hover {
+            transform: scale(1.03);
+        }
+
+        .screenshot img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .screenshot-placeholder {
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            font-weight: bold;
+            color: black;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            font-size: 1.1rem;
+            line-height: 1.4;
+            transition: var(--transition);
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: clamp(60px, 10vw, 80px) 0;
+            background-color: var(--white);
+            transition: var(--transition);
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(1.5rem, 4vw, 2rem);
+        }
+
+        .step {
+            text-align: center;
+            padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1rem);
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+        }
+
+        .step-number {
+            width: clamp(45px, 8vw, 50px);
+            height: clamp(45px, 8vw, 50px);
+            background: var(--primary-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1.2rem, 3vw, 1.5rem);
+            font-weight: 700;
+            margin: 0 auto clamp(1rem, 3vw, 1.5rem);
+        }
+
+        .step h3 {
+            margin-bottom: 1rem;
+            color: var(--text-color);
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            line-height: 1.3;
+            transition: var(--transition);
+        }
+
+        .step p {
+            color: var(--back-color);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        /* Download Section */
+        .download {
+            padding: clamp(60px, 10vw, 80px) 0;
+            background: linear-gradient(135deg, var(--primary-color), #45A049);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .download h2 {
+            font-size: clamp(1.8rem, 6vw, 2.5rem);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .download p {
+            font-size: clamp(1rem, 2.5vw, 1.2rem);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--secondary-color);
+            color: var(--text-color);
+            padding: clamp(10px, 3vw, 12px) clamp(15px, 3vw, 24px);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            min-width: min(200px, 100%);
+            justify-content: center;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            background: #FFB300;
+        }
+
+        .download-btn i {
+            font-size: clamp(1.3rem, 3vw, 1.5rem);
+        }
+
+        .download-btn-text {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .download-btn-text div:first-child {
+            font-size: clamp(0.7rem, 2vw, 0.8rem);
+        }
+
+        .download-btn-text div:last-child {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--text-color);
+            color: var(--white);
+            padding: clamp(40px, 8vw, 60px) 0 20px;
+            transition: var(--transition);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: clamp(1.1rem, 2.5vw, 1.2rem);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+        }
+
+        .footer-links i {
+            margin-right: 8px;
+            width: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: clamp(35px, 8vw, 40px);
+            height: clamp(35px, 8vw, 40px);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            color: var(--text-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+        }
+
+        /* Loading Animation */
+        .loading {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .loading.loaded {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: #45A049;
+            transform: translateY(-3px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: min(300px, 100%);
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .download-btn {
+                width: min(300px, 100%);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .theme-toggle {
+                top: 80px;
+                right: 15px;
+                width: 45px;
+                height: 45px;
+            }
+
+            .chatbot-container {
+                left: 15px;
+                bottom: 15px;
+            }
+
+            .chatbot-window {
+                width: calc(100vw - 30px);
+                left: 0;
+            }
+
+            .back-to-top {
+                bottom: 80px;
+                right: 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 100px 0 40px;
+            }
+
+            .features,
+            .screenshots,
+            .how-it-works,
+            .download,
+            .video-section {
+                padding: 40px 0;
+            }
+
+            .feature-card,
+            .step {
+                padding: 1.5rem 1rem;
+            }
+
+            .back-to-top {
+                width: 45px;
+                height: 45px;
+                bottom: 75px;
+                right: 15px;
+            }
+
+            .chatbot-button {
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Landscape orientation for mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                padding: 100px 0 40px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+
+            .chatbot-window {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Chatbot ATUALIZADO -->
+    <div class="chatbot-container">
+        <button class="chatbot-button" id="chatbotToggle" aria-label="Abrir chat de ajuda">
+            <!-- Avatar como ícone do botão -->
+            <img src="images/Avatar.png" 
+                 alt="Assistente Virtual Cana Descomplicada"
+                 class="chatbot-avatar-icon"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\"fas fa-comments\"></i>';">
+        </button>
+        
+        <div class="chatbot-window" id="chatbotWindow" role="dialog" aria-label="Chat de ajuda">
+            <div class="chatbot-header">
+                <!-- Avatar no cabeçalho -->
+                <div class="chatbot-header-avatar">
+                    <img src="images/Avatar.png" 
+                         alt="Avatar do Assistente"
+                         class="chatbot-avatar-image"
+                         onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\"fas fa-robot\"></i>';">
+                </div>
+                <div class="chatbot-header-info">
+                    <h3>Assistente Virtual</h3>
+                    <span class="chatbot-status">Online</span>
+                </div>
+                <button class="chatbot-close" id="chatbotClose" aria-label="Fechar chat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="chatbot-messages" id="chatbotMessages">
+                <!-- Mensagem inicial -->
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <img src="images/Avatar.png" 
+                             alt="Assistente"
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\"fas fa-robot\"></i>';">
+                    </div>
+                    <div class="message-content">
+                        <p>Olá! Sou o assistente da Cana Descomplicada. Como posso ajudar você hoje?</p>
+                        <span class="message-time">Agora</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="chatbot-input">
+                <input type="text" 
+                       id="chatbotInput" 
+                       placeholder="Digite sua mensagem..." 
+                       aria-label="Digite sua mensagem">
+                <button class="chatbot-send" id="chatbotSend" aria-label="Enviar mensagem">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            
+            <!-- Opções rápidas -->
+            <div class="quick-options">
+                <button class="quick-option" data-question="Como funciona o app?">
+                    <i class="fas fa-play-circle"></i> Como funciona
+                </button>
+                <button class="quick-option" data-question="Quais as funcionalidades?">
+                    <i class="fas fa-cogs"></i> Funcionalidades
+                </button>
+                <button class="quick-option" data-question="Teste grátis">
+                    <i class="fas fa-rocket"></i> Teste Grátis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Alternar tema">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <img src="images/icon.png" alt="" class="logo-image">
+                    <span class="logo-text">Cana Descomplicada</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#video">Vídeo</a>
+                    <a href="#features">Funcionalidades</a>
+                    <a href="#screenshots">Capturas</a>
+                    <a href="#how-it-works">Como Funciona</a>
+                    <a href="#download">Download</a>
+                    <a href="tutorial.html">Tutoriais</a>
+                    <a href="teste-gratis.html">Teste Grátis</a>
+                </div>
+                <button class="mobile-menu" aria-label="Abrir menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <div class="container">
+            <div class="mobile-nav-links">
+                <a href="#video">Vídeo</a>
+                <a href="#features">Funcionalidades</a>
+                <a href="#screenshots">Capturas</a>
+                <a href="#how-it-works">Como Funciona</a>
+                <a href="#download">Download</a>
+                <a href="tutorial.html">Tutoriais</a>
+                <a href="teste-gratis.html">Teste Grátis</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="loading">Gestão Inteligente da Colheita de Cana</h1>
+                <p class="loading">O aplicativo que simplifica o cálculo de produtividade, perdas e eficiência na colheita mecanizada de cana-de-açúcar.</p>
+                <div class="hero-buttons">
+                    <a href="#download" class="btn btn-primary loading">Baixar Agora</a>
+                    <a href="#video" class="btn btn-secondary loading">Ver Vídeo</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section id="video" class="video-section">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="loading">Conheça o Aplicativo</h2>
+                    <p class="loading">Assista ao vídeo de apresentação e veja como o Cana Descomplicada pode transformar sua operação</p>
+                </div>
+                <div class="video-container loading">
+                    <div class="video-wrapper">
+                        <iframe src="https://www.youtube.com/embed/ErFheIwaV3c" 
+                                title="Apresentação do Aplicativo Cana Descomplicada" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="loading">Funcionalidades Principais</h2>
+                    <p class="loading">Ferramentas especializadas para otimizar sua operação de colheita</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card loading">
+                        <div class="feature-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h3>Cálculo de Produtividade</h3>
+                        <p>Calcule a produtividade por colhedora com base em tempos de transbordo e densidade de carga.</p>
+                    </div>
+                    <div class="feature-card loading">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Análise de Perdas</h3>
+                        <p>Identifique e classifique perdas na colheita com sugestões de correção específicas.</p>
+                    </div>
+                    <div class="feature-card loading">
+                        <div class="feature-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <h3>Eficiência Operacional</h3>
+                        <p>Avalie o avanço do trator e a relação de patinagem para máxima eficiência.</p>
+                    </div>
+                    <div class="feature-card loading">
+                        <div class="feature-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <h3>Relatórios em PDF</h3>
+                        <p>Gere relatórios detalhados em PDF para análise e compartilhamento.</p>
+                    </div>
+                    <div class="feature-card loading">
+                        <div class="feature-icon">
+                            <i class="fas fa-language"></i>
+                        </div>
+                        <h3>Multi-idioma</h3>
+                        <p>Disponível em Português, Inglês e Espanhol para operações internacionais.</p>
+                    </div>
+                    <div class="feature-card loading">
+                        <div class="feature-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3>Temas Personalizáveis</h3>
+                        <p>Interface com temas claro e escuro para melhor experiência visual.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screenshots Section -->
+        <section id="screenshots" class="screenshots">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="loading">Capturas do Aplicativo</h2>
+                    <p class="loading">Conheça a interface intuitiva e moderna do Cana Descomplicada</p>
+                </div>
+                <div class="screenshots-container">
+                    <div class="screenshot loading">
+                        <div class="screenshot-placeholder">Tela Principal</div>
+                        <img src="images\TELA_PRINCIPAL.png" alt="Tela Principal do Aplicativo mostrando o dashboard com métricas de produtividade">
+                    </div>
+                    <div class="screenshot loading">
+                        <div class="screenshot-placeholder">Cálculo de Produtividade</div>
+                        <img src="images\TELA_COLHEITA.png" alt="Tela de cálculo de produtividade com formulários para inserir dados da colheita">
+                    </div>
+                    <div class="screenshot loading">
+                        <div class="screenshot-placeholder">Cáculo de Plantio</div>
+                        <img src="images\TELA_PLANTIO.png" alt="Tela de cálculo de plantio">
+                    </div>
+                    <div class="screenshot loading">
+                        <div class="screenshot-placeholder">Relatórios PDF</div>
+                        <img src="images\TELA_ADUBO.png" alt="Tela de geração de relatórios PDF com opções de exportação">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="how-it-works">
+            <div class="container">
+                <div class="section-title">
+                    <h2 class="loading">Como Funciona</h2>
+                    <p class="loading">Quatro passos simples para otimizar sua colheita</p>
+                </div>
+                <div class="steps">
+                    <div class="step loading">
+                        <div class="step-number">1</div>
+                        <h3>Coleta de Dados</h3>
+                        <p>Insira os dados operacionais como tempos de transbordo, TCH e área amostrada.</p>
+                    </div>
+                    <div class="step loading">
+                        <div class="step-number">2</div>
+                        <h3>Análise Automática</h3>
+                        <p>O aplicativo processa os dados e calcula automaticamente a produtividade e perdas.</p>
+                    </div>
+                    <div class="step loading">
+                        <div class="step-number">3</div>
+                        <h3>Identificação de Problemas</h3>
+                        <p>Receba alertas quando as perdas estiverem acima da meta estabelecida.</p>
+                    </div>
+                    <div class="step loading">
+                        <div class="step-number">4</div>
+                        <h3>Soluções Específicas</h3>
+                        <p>Obtenha sugestões de correção baseadas no tipo de perda identificada.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Download Section -->
+        <section id="download" class="download">
+            <div class="container">
+                <h2 class="loading">Baixe o Aplicativo</h2>
+                <p class="loading">Disponível para dispositivos Android. Otimize sua colheita agora mesmo!</p>
+                <div class="download-buttons">
+                    <a href="https://play.google.com/store/apps/details?id=com.cana.descomplicada.canadescomplicada.appv2" 
+                       class="download-btn loading" target="_blank" rel="noopener">
+                        <i class="fab fa-google-play"></i>
+                        <div class="download-btn-text">
+                            <div>Disponível no</div>
+                            <div>Google Play</div>
+                        </div>
+                    </a>
+                    <a href="https://play.google.com/store/apps/details?id=com.cana.descomplicada.canadescomplicada.appv2" 
+                       class="download-btn loading" target="_blank" rel="noopener">
+                        <i class="fas fa-download"></i>
+                        <div class="download-btn-text">
+                            <div>Baixar via</div>
+                            <div>Google Play</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column loading">
+                    <h3>Cana Descomplicada</h3>
+                    <p>O aplicativo definitivo para gestão inteligente da colheita de cana-de-açúcar.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column loading">
+                    <h3>Links Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="#video">Vídeo</a></li>
+                        <li><a href="#features">Funcionalidades</a></li>
+                        <li><a href="#screenshots">Capturas</a></li>
+                        <li><a href="#how-it-works">Como Funciona</a></li>
+                        <li><a href="tutorial.html">Tutoriais</a></li>
+                        <li><a href="teste-gratis.html">Teste Grátis</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column loading">
+                    <h3>Suporte</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Central de Ajuda</a></li>
+                        <li><a href="tutorial.html">Tutoriais</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                        <li><a href="#">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column loading">
+                    <h3>Contato</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> canadescomplicada@gmail.com</li>
+                        <li><i class="fas fa-phone"></i> +55 (16) 996-172685</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Guariba, Brasil</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Cana Descomplicada. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" aria-label="Voltar ao topo">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Funções de rastreamento do Google Analytics
+        function trackButtonClick(buttonText, category = 'Engagement') {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'button_click', {
+                    'event_category': category,
+                    'event_label': buttonText,
+                    'value': 1
+                });
+            }
+        }
+
+        function trackPageView(section) {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'page_view', {
+                    'page_title': section,
+                    'page_location': window.location.href + '#' + section
+                });
+            }
+        }
+
+        function trackChatbotInteraction(action, messageLength = 0) {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'chatbot_' + action, {
+                    'event_category': 'Chatbot',
+                    'event_label': action,
+                    'value': messageLength
+                });
+            }
+        }
+
+        // Chatbot Functionality ATUALIZADO
+        class Chatbot {
+            constructor() {
+                this.isOpen = false;
+                this.messages = [];
+                this.initializeElements();
+                this.setupEventListeners();
+            }
+
+            initializeElements() {
+                this.toggleBtn = document.getElementById('chatbotToggle');
+                this.closeBtn = document.getElementById('chatbotClose');
+                this.window = document.getElementById('chatbotWindow');
+                this.messagesContainer = document.getElementById('chatbotMessages');
+                this.input = document.getElementById('chatbotInput');
+                this.sendBtn = document.getElementById('chatbotSend');
+                this.quickOptions = document.querySelectorAll('.quick-option');
+            }
+
+            setupEventListeners() {
+                this.toggleBtn.addEventListener('click', () => {
+                    this.toggle();
+                    trackChatbotInteraction('toggle');
+                });
+                this.closeBtn.addEventListener('click', () => {
+                    this.close();
+                    trackChatbotInteraction('close');
+                });
+                this.sendBtn.addEventListener('click', () => this.sendMessage());
+                this.input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') this.sendMessage();
+                });
+
+                // Quick options
+                this.quickOptions.forEach(option => {
+                    option.addEventListener('click', (e) => {
+                        const question = e.currentTarget.dataset.question;
+                        this.input.value = question;
+                        this.sendMessage();
+                    });
+                });
+
+                // Close chatbot when clicking outside
+                document.addEventListener('click', (e) => {
+                    if (this.isOpen && 
+                        !this.window.contains(e.target) && 
+                        !this.toggleBtn.contains(e.target)) {
+                        this.close();
+                    }
+                });
+            }
+
+            toggle() {
+                this.isOpen ? this.close() : this.open();
+            }
+
+            open() {
+                this.window.style.display = 'flex';
+                this.isOpen = true;
+                this.toggleBtn.setAttribute('aria-expanded', 'true');
+                this.input.focus();
+            }
+
+            close() {
+                this.window.style.display = 'none';
+                this.isOpen = false;
+                this.toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            addBotMessage(text) {
+                this.addMessage(text, 'bot');
+                this.scrollToBottom();
+            }
+
+            addUserMessage(text) {
+                this.addMessage(text, 'user');
+                this.scrollToBottom();
+            }
+
+            addMessage(text, sender) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = `message ${sender}-message`;
+                
+                const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                if (sender === 'bot') {
+                    messageDiv.innerHTML = `
+                        <div class="message-avatar">
+                            <img src="images/Avatar.png" 
+                                 alt="Assistente"
+                                 onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=\"fas fa-robot\"></i>';">
+                        </div>
+                        <div class="message-content">
+                            <p>${text}</p>
+                            <span class="message-time">${time}</span>
+                        </div>
+                    `;
+                } else {
+                    messageDiv.innerHTML = `
+                        <div class="message-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="message-content">
+                            <p>${text}</p>
+                            <span class="message-time">${time}</span>
+                        </div>
+                    `;
+                }
+                
+                messageDiv.setAttribute('aria-label', `${sender === 'bot' ? 'Assistente' : 'Você'} diz: ${text}`);
+                this.messagesContainer.appendChild(messageDiv);
+                this.messages.push({ text, sender, timestamp: new Date() });
+            }
+
+            showQuickOptions() {
+                const options = [
+                    'Como funciona o app?',
+                    'Quais as funcionalidades?',
+                    'Preços e planos',
+                    'Suporte técnico',
+                    'Teste grátis'
+                ];
+
+                const optionsContainer = document.createElement('div');
+                optionsContainer.className = 'quick-options';
+                optionsContainer.setAttribute('aria-label', 'Opções rápidas de perguntas');
+
+                options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.className = 'quick-option';
+                    button.textContent = option;
+                    button.addEventListener('click', () => {
+                        this.input.value = option;
+                        this.sendMessage();
+                    });
+                    optionsContainer.appendChild(button);
+                });
+
+                this.messagesContainer.appendChild(optionsContainer);
+                this.scrollToBottom();
+            }
+
+            showTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'chatbot-typing';
+                typingDiv.innerHTML = `
+                    <span>Digitando</span>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                `;
+                typingDiv.id = 'typing-indicator';
+                this.messagesContainer.appendChild(typingDiv);
+                this.scrollToBottom();
+            }
+
+            hideTypingIndicator() {
+                const indicator = document.getElementById('typing-indicator');
+                if (indicator) {
+                    indicator.remove();
+                }
+            }
+
+            async sendMessage() {
+                const message = this.input.value.trim();
+                if (!message) return;
+
+                this.addUserMessage(message);
+                this.input.value = '';
+                this.sendBtn.disabled = true;
+
+                // Rastrear mensagem do usuário
+                trackChatbotInteraction('user_message', message.length);
+
+                this.showTypingIndicator();
+
+                // Simulate API call delay
+                setTimeout(() => {
+                    this.hideTypingIndicator();
+                    this.processUserMessage(message);
+                    this.sendBtn.disabled = false;
+                    
+                    // Rastrear resposta do bot
+                    trackChatbotInteraction('bot_response');
+                }, 1000 + Math.random() * 1000);
+            }
+
+            processUserMessage(message) {
+                const lowerMessage = message.toLowerCase();
+
+                if (lowerMessage.includes('funciona') || lowerMessage.includes('como usar')) {
+                    this.addBotMessage('O Cana Descomplicada funciona em 4 passos simples: 1) Coleta de dados da colheita, 2) Análise automática, 3) Identificação de problemas, 4) Sugestões de correção. Quer saber mais sobre algum passo específico?');
+                } else if (lowerMessage.includes('funcionalidade') || lowerMessage.includes('o que faz')) {
+                    this.addBotMessage('Principais funcionalidades: ✅ Cálculo de produtividade ✅ Análise de perdas ✅ Eficiência operacional ✅ Relatórios PDF ✅ Multi-idioma ✅ Temas personalizáveis');
+                } else if (lowerMessage.includes('preço') || lowerMessage.includes('custo') || lowerMessage.includes('valor')) {
+                    this.addBotMessage('Oferecemos teste grátis de 30 dias! Após o período de teste, temos planos acessíveis para todos os tamanhos de propriedade. Entre em contato para conhecer nossos preços!');
+                } else if (lowerMessage.includes('suporte') || lowerMessage.includes('ajuda') || lowerMessage.includes('problema')) {
+                    this.addBotMessage('Nosso suporte está disponível por: 📧 Email: canadescomplicada@gmail.com 📞 Telefone: (16) 99617-2685 💬 WhatsApp mesmo número');
+                } else if (lowerMessage.includes('teste') || lowerMessage.includes('grátis') || lowerMessage.includes('experimentar')) {
+                    this.addBotMessage('Perfeito! Você pode solicitar o teste grátis de 30 dias na nossa página "Teste Grátis". Tem todas as funcionalidades liberadas! 🚀');
+                } else if (lowerMessage.includes('obrigado') || lowerMessage.includes('obrigada') || lowerMessage.includes('valeu')) {
+                    this.addBotMessage('Por nada! Estou aqui para ajudar. Se tiver mais alguma dúvida, é só perguntar! 😊');
+                } else {
+                    this.addBotMessage('Entendi sua pergunta! Para melhor atendimento, entre em contato com nossa equipe: 📧 canadescomplicada@gmail.com 📞 (16) 99617-2685');
+                }
+            }
+
+            scrollToBottom() {
+                this.messagesContainer.scrollTop = this.messagesContainer.scrollHeight;
+            }
+        }
+
+        // Initialize Chatbot
+        const chatbot = new Chatbot();
+
+        // Dark Mode Functionality
+        class DarkMode {
+            constructor() {
+                this.themeToggle = document.getElementById('themeToggle');
+                this.currentTheme = localStorage.getItem('theme') || 'light';
+                
+                this.init();
+            }
+            
+            init() {
+                // Apply saved theme
+                this.applyTheme(this.currentTheme);
+                
+                // Add event listener
+                this.themeToggle.addEventListener('click', () => {
+                    this.toggleTheme();
+                    trackButtonClick('theme_toggle', 'Preferences');
+                });
+                
+                // Listen for system preference changes
+                this.watchSystemPreference();
+            }
+            
+            applyTheme(theme) {
+                if (theme === 'dark') {
+                    document.body.classList.add('dark-mode');
+                    this.themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    this.themeToggle.setAttribute('aria-label', 'Alternar para modo claro');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    this.themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    this.themeToggle.setAttribute('aria-label', 'Alternar para modo escuro');
+                }
+                
+                this.currentTheme = theme;
+                localStorage.setItem('theme', theme);
+            }
+            
+            toggleTheme() {
+                const newTheme = this.currentTheme === 'light' ? 'dark' : 'light';
+                this.applyTheme(newTheme);
+                
+                // Add animation effect
+                this.themeToggle.style.transform = 'scale(0.8)';
+                setTimeout(() => {
+                    this.themeToggle.style.transform = 'scale(1)';
+                }, 150);
+            }
+            
+            watchSystemPreference() {
+                // Check system preference on load
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches && !localStorage.getItem('theme')) {
+                    this.applyTheme('dark');
+                }
+                
+                // Listen for system theme changes
+                window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
+                    if (!localStorage.getItem('theme')) {
+                        this.applyTheme(e.matches ? 'dark' : 'light');
+                    }
+                });
+            }
+        }
+
+        // Initialize Dark Mode
+        const darkMode = new DarkMode();
+
+        // Mobile menu functionality
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileNav = document.querySelector('.mobile-nav');
+
+        mobileMenu.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            mobileMenu.innerHTML = mobileNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+            
+            trackButtonClick('mobile_menu', 'Navigation');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                mobileMenu.innerHTML = '<i class="fas fa-bars"></i>';
+                
+                // Rastrear clique no menu móvel
+                const linkText = link.textContent || link.getAttribute('href');
+                trackButtonClick('mobile_nav_' + linkText, 'Navigation');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Rastrear clique em link de navegação
+                    const linkText = this.textContent || this.getAttribute('href');
+                    trackButtonClick('nav_' + linkText, 'Navigation');
+                }
+            });
+        });
+
+        // Rastrear visualização de seções
+        const sections = document.querySelectorAll('section[id]');
+        const observerOptions = {
+            threshold: 0.3,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionId = entry.target.id;
+                    trackPageView(sectionId);
+                }
+            });
+        }, observerOptions);
+
+        sections.forEach(section => {
+            sectionObserver.observe(section);
+        });
+
+        // Back to top button
+        const backToTopButton = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            trackButtonClick('back_to_top', 'Navigation');
+        });
+
+        // Loading animations
+        const observerOptions2 = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('loaded');
+                }
+            });
+        }, observerOptions2);
+
+        // Observe all elements with loading class
+        document.querySelectorAll('.loading').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Initial load animation
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.loading').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight) {
+                    el.classList.add('loaded');
+                }
+            });
+            
+            // Rastrear tempo de carregamento da página
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'page_load', {
+                    'event_category': 'Performance',
+                    'event_label': 'Page Load Time',
+                    'value': performance.now()
+                });
+            }
+        });
+
+        // Rastrear cliques nos botões de download
+        document.querySelectorAll('.download-btn, .btn-primary, .btn-secondary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const buttonText = this.textContent.trim() || this.getAttribute('aria-label') || this.querySelector('i').className || 'Unknown Button';
+                
+                if (this.classList.contains('download-btn')) {
+                    trackButtonClick('download_button', 'Conversion');
+                    
+                    // Rastrear redirecionamento para Google Play
+                    setTimeout(() => {
+                        if (typeof gtag !== 'undefined') {
+                            gtag('event', 'redirect_to_play_store', {
+                                'event_category': 'Conversion',
+                                'event_label': 'Google Play',
+                                'value': 1
+                            });
+                        }
+                    }, 500);
+                } else {
+                    trackButtonClick(buttonText, 'Engagement');
+                }
+            });
+        });
+
+        // Rastrear cliques em links do footer
+        document.querySelectorAll('.footer-links a, .social-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                const linkText = this.textContent || this.getAttribute('aria-label') || this.querySelector('i').className;
+                trackButtonClick('footer_' + linkText, 'Navigation');
+            });
+        });
+
+        // Touch device detection
+        function isTouchDevice() {
+            return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        }
+
+        // Add touch class to body for CSS adjustments
+        if (isTouchDevice()) {
+            document.body.classList.add('touch-device');
+            
+            // Rastrear dispositivo touch
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'touch_device', {
+                    'event_category': 'Device',
+                    'event_label': 'Touch Device Detected',
+                    'value': 1
+                });
+            }
+        }
+
+        // Image loading fallback
+        document.querySelectorAll('.screenshot img').forEach(img => {
+            img.addEventListener('error', function() {
+                this.style.display = 'none';
+            });
+            
+            img.addEventListener('load', function() {
+                // Rastrear carregamento de imagem
+                if (typeof gtag !== 'undefined') {
+                    gtag('event', 'image_load', {
+                        'event_category': 'Performance',
+                        'event_label': this.alt || 'Screenshot',
+                        'value': 1
+                    });
+                }
+            });
+        });
+
+        // Rastrear tempo gasto na página
+        let pageStartTime = new Date();
+        window.addEventListener('beforeunload', function() {
+            let timeSpent = new Date() - pageStartTime;
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'time_spent', {
+                    'event_category': 'Engagement',
+                    'event_label': 'Page Time Spent',
+                    'value': Math.round(timeSpent / 1000) // segundos
+                });
+            }
+        });
+
+        // Rastrear rolagem da página
+        let scrollTracked25 = false;
+        let scrollTracked50 = false;
+        let scrollTracked75 = false;
+        let scrollTracked100 = false;
+
+        window.addEventListener('scroll', function() {
+            const scrollPosition = window.scrollY + window.innerHeight;
+            const pageHeight = document.documentElement.scrollHeight;
+            const scrollPercentage = (scrollPosition / pageHeight) * 100;
+
+            if (!scrollTracked25 && scrollPercentage >= 25) {
+                scrollTracked25 = true;
+                trackButtonClick('scroll_25', 'Engagement');
+            }
+            if (!scrollTracked50 && scrollPercentage >= 50) {
+                scrollTracked50 = true;
+                trackButtonClick('scroll_50', 'Engagement');
+            }
+            if (!scrollTracked75 && scrollPercentage >= 75) {
+                scrollTracked75 = true;
+                trackButtonClick('scroll_75', 'Engagement');
+            }
+            if (!scrollTracked100 && scrollPercentage >= 95) {
+                scrollTracked100 = true;
+                trackButtonClick('scroll_100', 'Engagement');
+            }
+        });
+
+        // Rastrear reprodução de vídeo
+        const videoIframe = document.querySelector('iframe');
+        if (videoIframe) {
+            // Usar postMessage para comunicação com iframe do YouTube
+            window.addEventListener('message', function(event) {
+                if (event.origin === 'https://www.youtube.com') {
+                    const data = JSON.parse(event.data);
+                    if (data.event === 'infoDelivery' && data.info) {
+                        if (data.info.currentTime > 0) {
+                            trackButtonClick('video_play', 'Video');
+                        }
+                        if (data.info.duration && data.info.currentTime > data.info.duration * 0.9) {
+                            trackButtonClick('video_complete', 'Video');
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
